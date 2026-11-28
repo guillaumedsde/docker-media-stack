@@ -975,7 +975,7 @@ services:
     memswap_limit: 100M
     read_only: true
     user: ${UID}:${GID}
-    image: docker.io/valkey/valkey:9.2.0-alpine@sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882
+    image: docker.io/valkey/valkey:9.2.1-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
     cap_drop:
       - ALL
     networks:
@@ -1700,7 +1700,7 @@ services:
     user: ${UID}:${GID}
     cap_drop:
       - ALL
-    image: docker.io/valkey/valkey:9.2.0-alpine@sha256:c8e2d17498838af5d91e12eb7c11220b3434a7b7131a333e3af52ad5e0b80882
+    image: docker.io/valkey/valkey:9.2.1-alpine@sha256:3ad5a213cb1bc2fd4a113c89b6248a88655a6bf1dda69519d04e03cd3e3d2742
     # NOTE: require authentication, the network is shared with other containers
     #       (welephant, authelia-db) which should not be able to flush the
     #       authelia session store
