@@ -1550,7 +1550,7 @@ services:
     depends_on:
       lldap-db:
         condition: service_healthy
-    image: "ghcr.io/lldap/lldap:v0.6.3-alpine-rootless@sha256:356dc844b8486135d0e1a795ed80e977a00bd0dc8417b85bc4a525ecd53e98b2"
+    image: "ghcr.io/lldap/lldap:v0.6.4-alpine-rootless@sha256:549926c30d980b543df2ad032c402cb88d67b5fa2877ef4b3a2f4f9deebb04d8"
     cpu_count: 2
     mem_limit: "250M"
     memswap_limit: "250M"
