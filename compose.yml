@@ -740,7 +740,7 @@ services:
   homer:
     umask: 077
     <<: *common
-    image: docker.io/b4bz/homer:v26.11.4@sha256:92032ac8bcb812283bfe93750d0fe6ce52a6010699a0de46fdcbf2164e56a970
+    image: docker.io/b4bz/homer:v26.12.1@sha256:4cdfb406693a57bcd5d21b7bd68f0d97e6b0b4b75720346228466aacb0c6181d
     user: ${UID}:${GID}
     cpu_count: 2
     mem_limit: 100M
