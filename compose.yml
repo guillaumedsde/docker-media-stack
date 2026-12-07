@@ -651,7 +651,7 @@ services:
   cleanuparr:
     umask: 077
     <<: *common
-    image: ghcr.io/cleanuparr/cleanuparr:2.11.2@sha256:ca6ce93e7e646fa6dbf98a8dbe3969df892b6675ae4a8f4bbd5093610e001797
+    image: ghcr.io/cleanuparr/cleanuparr:2.11.3@sha256:8ecb157d58bde602edb3ca643d61f775392c4cdcee3b854791687b43b1546f91
     depends_on:
       cleanuparr-db:
         condition: service_healthy
