@@ -612,7 +612,7 @@ services:
   maintainerr:
     umask: 077
     <<: *common
-    image: ghcr.io/maintainerr/maintainerr:3.33@sha256:b122b719d48decb82ab09606089b7e1b8323f3ab9eb5d0646f5bdc95d1c7d9e6
+    image: ghcr.io/maintainerr/maintainerr:3.34@sha256:193ebe22b572812d101b58e7dba22afb0166ecaca965cd7513b775302f5c68b5
     cpu_count: 4
     mem_limit: 500M
     memswap_limit: 500M
