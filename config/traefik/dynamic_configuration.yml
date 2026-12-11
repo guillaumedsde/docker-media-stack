@@ -1,5 +1,11 @@
 # yaml-language-server: $schema=https://json.schemastore.org/traefik-v3-file-provider.json
 # {{ $domain := env "TMPL_ROOT_DOMAIN" }}
+
+tls:
+  options:
+    default:
+      minVersion: VersionTLS13
+
 http:
   middlewares:
     denyMetrics:
