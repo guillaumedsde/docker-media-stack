@@ -875,7 +875,7 @@ services:
     mem_limit: 1G
     memswap_limit: 1G
     cpu_count: 8
-    image: docker.io/nextcloud:35.0.4-apache@sha256:44580008a8e335bcaff0d0c4342e011389576b84c8593d01c1f335c158520447
+    image: docker.io/nextcloud:35.0.4-apache@sha256:5595ae2387a168ecb18f68deb26bd6d18da38e10da689a1b229cc74a231a40cc
     user: ${NEXTCLOUD_UID}:${GID}
     cap_drop:
       - ALL
