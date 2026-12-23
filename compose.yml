@@ -27,7 +27,7 @@ x-common: &common
 
 # see https://github.com/renovatebot/renovate/issues/34369#issuecomment-2674092131
 x-tandoor-image: &tandoor-image
-  image: ghcr.io/tandoorrecipes/recipes:2.7.10@sha256:557e9935497d3656bd32e72e278a7c1ee2bb81b14da96ad73cc97eb698275d75
+  image: ghcr.io/tandoorrecipes/recipes:2.7.12@sha256:03470cea97d170bd1e9ae7ef49530582f66506376839a6ca145273fc3096e9c8
 
 services:
   # reverse proxy
