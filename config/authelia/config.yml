@@ -133,8 +133,18 @@ telemetry:
 identity_providers:
   oidc:
     jwks:
-      - key: |
-          {{- env "NEXTCLOUD_OIDC_CERT" | nindent 10 }}
+      # Authelia requires at least one RSA key with RS256 in the JWKS.
+      # ANSSI recommends RSA >= 3072 bits and EC >= 384 bits parameters.
+      - key_id: rsa-4096
+        algorithm: RS256
+        use: sig
+        key: |
+          {{- env "NEXTCLOUD_OIDC_RSA_CERT" | nindent 10 }}
+      - key_id: ec-p521
+        algorithm: ES512
+        use: sig
+        key: |
+          {{- env "NEXTCLOUD_OIDC_EC_CERT" | nindent 10 }}
     clients:
       - client_id: "nextcloud"
         client_name: "Nextcloud"
@@ -157,9 +167,11 @@ identity_providers:
           - "code"
         grant_types:
           - "authorization_code"
+        id_token_signed_response_alg: "ES512"
+        id_token_signed_response_key_id: "ec-p521"
         access_token_signed_response_alg: "none"
-        userinfo_signed_response_alg: "none"
-        token_endpoint_auth_method: "client_secret_post"
+        userinfo_signed_response_alg: "ES512"
+        token_endpoint_auth_method: "client_secret_basic"
 
 webauthn:
   disable: false
