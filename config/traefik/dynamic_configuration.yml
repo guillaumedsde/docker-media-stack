@@ -229,6 +229,13 @@ http:
       entryPoints: [websecure]
       middlewares: [authelia, llamaAuth]
 
+    # NOTE: loki health server, exposed unauthenticated on purpose for
+    #       uptime monitoring (HEAD only, see loki-healthcheck service)
+    loki-healthcheck:
+      rule: 'Host(`loki.{{ $domain }}`) && Path(`/ready`) && Method(`HEAD`)'
+      service: loki-healthcheck
+      entryPoints: [websecure]
+
     # NOTE: gluetun health server, exposed unauthenticated on purpose for
     #       uptime monitoring (only serves the VPN connection status)
     gluetun-healthcheck:
@@ -368,6 +375,15 @@ http:
         servers:
           - url: "http://authelia:9091"
         healthCheck: {path: /api/health}
+
+    # NOTE: dedicated to the loki-healthcheck router; talks to loki over the
+    #       loki-healthcheck network only
+    loki-healthcheck:
+      loadBalancer:
+        servers:
+          # NOTE: the loki service's HTTP healthcheck endpoint
+          - url: "http://loki:3100"
+        healthCheck: {path: /ready}
 
     llama:
       loadBalancer:

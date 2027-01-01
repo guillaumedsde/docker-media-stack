@@ -148,6 +148,7 @@ services:
       prometheus:
       grafana:
       loki:
+      loki-healthcheck:
       traefik-jellyfin:
       anubis:
       honeycut:
@@ -1487,6 +1488,7 @@ services:
     networks:
       - grafana
       - loki
+      - loki-healthcheck
     volumes:
       - type: bind
         source: "./config/loki/configuration.yml"
@@ -1798,6 +1800,9 @@ networks:
     enable_ipv6: false
     internal: true
   loki:
+    enable_ipv6: false
+    internal: true
+  loki-healthcheck:
     enable_ipv6: false
     internal: true
   traefik-jellyfin:
