@@ -397,3 +397,4 @@ http:
         servers:
           # NOTE: the wireguard container's gluetun health server
           - url: "http://wireguard:9999"
+        healthCheck: {path: /healthcheck}
