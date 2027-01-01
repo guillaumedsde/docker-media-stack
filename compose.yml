@@ -614,8 +614,8 @@ services:
     <<: *common
     image: ghcr.io/maintainerr/maintainerr:3.36@sha256:659d848298d415d1dc19724d04fb3478d45e93a6867a57589f609e7ff66ba124
     cpu_count: 4
-    mem_limit: 500M
-    memswap_limit: 500M
+    mem_limit: "1G"
+    memswap_limit: "1G"
     read_only: true
     user: ${UID}:${GID}
     cap_drop:
