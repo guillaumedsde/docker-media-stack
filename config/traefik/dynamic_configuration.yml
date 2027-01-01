@@ -229,6 +229,13 @@ http:
       entryPoints: [websecure]
       middlewares: [authelia, llamaAuth]
 
+    # NOTE: gluetun health server, exposed unauthenticated on purpose for
+    #       uptime monitoring (only serves the VPN connection status)
+    gluetun-healthcheck:
+      rule: 'Host(`gluetun.{{ $domain }}`) && Path(`/healthcheck`) && Method(`HEAD`)'
+      service: gluetun-healthcheck
+      entryPoints: [websecure]
+
   services:
     # NOTE: no healthCheck for honeycut/anubis (no known health endpoint)
     honeycut:
@@ -368,3 +375,9 @@ http:
           - url: '{{ env "TMPL_LLAMA_ADDRESS" }}'
         serversTransport: llama-transport
         healthCheck: {path: /health}
+
+    gluetun-healthcheck:
+      loadBalancer:
+        servers:
+          # NOTE: the wireguard container's gluetun health server
+          - url: "http://wireguard:9999"
